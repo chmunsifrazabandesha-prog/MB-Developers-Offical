@@ -111,15 +111,8 @@
                 </div>
             </a>
 
-            <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center gap-8">
-                <a href="#about-founder" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">The Founder</a>
-                <a href="#mission" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Our Mission</a>
-                <a href="#services" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Services</a>
-                <a href="#pricing" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Pricing</a>
-                <a href="#booking" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Booking</a>
-                <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Contact</a>
-            </nav>
+            <!-- Desktop Nav Links (rendered from NAV_LINKS) -->
+            <nav class="hidden md:flex items-center gap-8" id="desktop-nav-links"></nav>
 
             <!-- CTA Buttons -->
             <div class="hidden md:flex items-center gap-4">
@@ -141,12 +134,8 @@
         <!-- Mobile Drawer Menu -->
         <div class="hidden md:hidden absolute top-20 left-0 w-full bg-slate-900 border-b border-slate-800 transition-all duration-300" id="mobile-menu">
             <div class="px-4 py-6 space-y-4 flex flex-col">
-                <a href="#about-founder" class="text-slate-300 hover:text-white font-medium py-2 border-b border-slate-800/50 mobile-link">The Founder</a>
-                <a href="#mission" class="text-slate-300 hover:text-white font-medium py-2 border-b border-slate-800/50 mobile-link">Our Mission</a>
-                <a href="#services" class="text-slate-300 hover:text-white font-medium py-2 border-b border-slate-800/50 mobile-link">Services</a>
-                <a href="#pricing" class="text-slate-300 hover:text-white font-medium py-2 border-b border-slate-800/50 mobile-link">Pricing</a>
-                <a href="#booking" class="text-slate-300 hover:text-white font-medium py-2 border-b border-slate-800/50 mobile-link">Booking</a>
-                <a href="#contact" class="text-slate-300 hover:text-white font-medium py-2 border-b border-slate-800/50 mobile-link">Contact</a>
+                <!-- Mobile Nav Links (rendered from NAV_LINKS) -->
+                <div class="space-y-4 flex flex-col" id="mobile-nav-links"></div>
                 <div class="pt-4 flex flex-col gap-4">
                     <a href="https://wa.me/923700980296" target="_blank" class="flex items-center justify-center gap-2 text-sm font-semibold text-emerald-400 py-3 bg-emerald-950/30 rounded-xl border border-emerald-800/30">
                         <i class="fab fa-whatsapp text-lg"></i>
@@ -356,220 +345,25 @@
     <!-- MISSION & CORE VALUES SECTION -->
     <section id="mission" class="py-24 relative overflow-hidden bg-slate-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
-                <span class="text-xs font-semibold text-cyan-400 tracking-widest uppercase">The MB Core Creed</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Our Mission & Strategic Vision</h2>
-                <div class="h-1.5 w-16 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto rounded-full"></div>
-                <p class="text-slate-400 font-light">
-                    We aren't just coding software. We are actively shaping and building the future foundations of global digital transformation.
-                </p>
-            </div>
+            <!-- Section Header (rendered from SECTION_HEADERS.mission) -->
+            <div data-section-header="mission"></div>
 
-            <!-- Two Column Mission layout -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch mb-16">
-                <!-- Mission Box -->
-                <div class="glass-panel p-8 sm:p-10 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-indigo-500/30 transition-all duration-300 relative group">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-600/5 rounded-full blur-2xl group-hover:bg-indigo-600/10 transition-colors"></div>
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-8">
-                            <i class="fas fa-rocket text-2xl text-indigo-400"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-2xl text-white mb-4">Our Mission</h3>
-                        <p class="text-slate-300 font-light leading-relaxed">
-                            To develop high-performing, robust, and secure digital applications that accelerate commercial prosperity for visionary businesses globally. We strive to simplify complex systems through cutting-edge architectures, empowering companies of all sizes to leverage elite-grade engineering models confidently.
-                        </p>
-                    </div>
-                    <div class="mt-8 pt-6 border-t border-slate-800/60 flex items-center gap-2 text-indigo-400 text-sm font-semibold">
-                        <span>Architecting high efficiency</span>
-                        <i class="fas fa-chevron-right text-xs"></i>
-                    </div>
-                </div>
+            <!-- Two Column Mission layout (rendered from MISSION_BOXES) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch mb-16" id="mission-boxes"></div>
 
-                <!-- Vision Box -->
-                <div class="glass-panel p-8 sm:p-10 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-cyan-500/30 transition-all duration-300 relative group">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl group-hover:bg-cyan-500/10 transition-colors"></div>
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-8">
-                            <i class="fas fa-eye text-2xl text-cyan-400"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-2xl text-white mb-4">Our Vision</h3>
-                        <p class="text-slate-300 font-light leading-relaxed">
-                            To serve as a premier global hub of elite design standards, engineering excellence, and game-changing technology innovation. Under the strategic command of Ch Munsif Raza Bandesha, MB Developers aims to pave the path for next-generation platforms, cloud architectures, and user-centric software paradigms.
-                        </p>
-                    </div>
-                    <div class="mt-8 pt-6 border-t border-slate-800/60 flex items-center gap-2 text-cyan-400 text-sm font-semibold">
-                        <span>Pioneering new standards</span>
-                        <i class="fas fa-chevron-right text-xs"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pillars of Excellence -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Pillar 1 -->
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:-translate-y-1 transition-all duration-300">
-                    <div class="text-brand-gold text-lg mb-3"><i class="fas fa-fingerprint"></i></div>
-                    <span class="block text-sm font-bold text-white uppercase tracking-wider mb-2">Absolute Integrity</span>
-                    <p class="text-xs text-slate-400">Honesty, compliance, and architectural safety govern every database and code segment we ship.</p>
-                </div>
-                <!-- Pillar 2 -->
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:-translate-y-1 transition-all duration-300">
-                    <div class="text-indigo-400 text-lg mb-3"><i class="fas fa-brain"></i></div>
-                    <span class="block text-sm font-bold text-white uppercase tracking-wider mb-2">Creative Innovation</span>
-                    <p class="text-xs text-slate-400">We utilize modern programming languages and modular structures to design unique system solutions.</p>
-                </div>
-                <!-- Pillar 3 -->
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:-translate-y-1 transition-all duration-300">
-                    <div class="text-cyan-400 text-lg mb-3"><i class="fas fa-bolt"></i></div>
-                    <span class="block text-sm font-bold text-white uppercase tracking-wider mb-2">Velocity & Scale</span>
-                    <p class="text-xs text-slate-400">Swift implementation cycles paired with extreme capability to transition into massive user loads.</p>
-                </div>
-                <!-- Pillar 4 -->
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:-translate-y-1 transition-all duration-300">
-                    <div class="text-emerald-400 text-lg mb-3"><i class="fas fa-user-friends"></i></div>
-                    <span class="block text-sm font-bold text-white uppercase tracking-wider mb-2">Client Focus</span>
-                    <p class="text-xs text-slate-400">Your vision drives our algorithms. We offer exhaustive collaborative support at every stage.</p>
-                </div>
-            </div>
+            <!-- Pillars of Excellence (rendered from PILLARS) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="pillars-grid"></div>
         </div>
     </section>
 
     <!-- SERVICES SECTION -->
     <section id="services" class="py-24 relative overflow-hidden bg-slate-900/10 border-t border-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
-                <span class="text-xs font-semibold text-indigo-400 tracking-widest uppercase">Engineered to Win</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Architectural Agency Competencies</h2>
-                <div class="h-1.5 w-16 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto rounded-full"></div>
-                <p class="text-slate-400 font-light">
-                    Explore our specialized domains of deployment. We bring premium technical frameworks and creative capabilities to accelerate your digital and academic journey.
-                </p>
-            </div>
+            <!-- Section Header (rendered from SECTION_HEADERS.services) -->
+            <div data-section-header="services"></div>
 
-            <!-- Services Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Service 1: Front-End Development -->
-                <div class="glass-panel p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/40 transition-all duration-300 group">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition-all">
-                        <i class="fas fa-code text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-3">Front-End Development</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed font-light mb-4">
-                        Immersive, beautiful, and fluid digital interfaces built with modern technologies. Highly optimized, responsive layout design with pixel-perfect attention to detail.
-                    </p>
-                    <ul class="space-y-2 text-xs text-slate-500 font-medium mb-6">
-                        <li><i class="fas fa-circle-check text-indigo-400 mr-2"></i>Tailwind CSS & UI Frameworks</li>
-                        <li><i class="fas fa-circle-check text-indigo-400 mr-2"></i>Single Page Apps (React/HTML5)</li>
-                        <li><i class="fas fa-circle-check text-indigo-400 mr-2"></i>Micro-Animations & Fast Loads</li>
-                    </ul>
-                    <a href="#booking" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-2 group-hover:gap-3 transition-all">
-                        <span>Initiate Project</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- Service 2: Back-End Engineering -->
-                <div class="glass-panel p-8 rounded-3xl border border-slate-800 hover:border-cyan-500/40 transition-all duration-300 group">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-all">
-                        <i class="fas fa-server text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-3">Back-End Engineering</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed font-light mb-4">
-                        Robust database systems, server architecture, and custom application programming interfaces (APIs) built to operate with bulletproof reliability and scaling.
-                    </p>
-                    <ul class="space-y-2 text-xs text-slate-500 font-medium mb-6">
-                        <li><i class="fas fa-circle-check text-cyan-400 mr-2"></i>Database Architecture & Optimization</li>
-                        <li><i class="fas fa-circle-check text-cyan-400 mr-2"></i>Secure REST & GraphQL APIs</li>
-                        <li><i class="fas fa-circle-check text-cyan-400 mr-2"></i>Server-Side Core Logic</li>
-                    </ul>
-                    <a href="#booking" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-2 group-hover:gap-3 transition-all">
-                        <span>Initiate Project</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- Service 3: Mobile Architectures -->
-                <div class="glass-panel p-8 rounded-3xl border border-slate-800 hover:border-brand-gold/40 transition-all duration-300 group">
-                    <div class="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold mb-6 group-hover:scale-110 transition-all">
-                        <i class="fas fa-mobile-alt text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-3">Mobile Architectures</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed font-light mb-4">
-                        Frictionless application environments compiled cleanly for iOS & Android systems. Native reliability matching high performance logic flows.
-                    </p>
-                    <ul class="space-y-2 text-xs text-slate-500 font-medium mb-6">
-                        <li><i class="fas fa-circle-check text-brand-gold mr-2"></i>Cross-Platform Development</li>
-                        <li><i class="fas fa-circle-check text-brand-gold mr-2"></i>Native iOS & Android Flows</li>
-                        <li><i class="fas fa-circle-check text-brand-gold mr-2"></i>Slick UI/UX Transitions</li>
-                    </ul>
-                    <a href="#booking" class="text-xs font-semibold text-brand-gold hover:text-amber-300 flex items-center gap-2 group-hover:gap-3 transition-all">
-                        <span>Initiate Project</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- Service 4: Graphic Designing -->
-                <div class="glass-panel p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/40 transition-all duration-300 group">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition-all">
-                        <i class="fas fa-palette text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-3">Graphic Designing</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed font-light mb-4">
-                        Custom visual branding assets, UI layouts, high-impact marketing designs, logos, and identity packs created to distinguish your business presence globally.
-                    </p>
-                    <ul class="space-y-2 text-xs text-slate-500 font-medium mb-6">
-                        <li><i class="fas fa-circle-check text-indigo-400 mr-2"></i>Corporate Identity & Vector Logos</li>
-                        <li><i class="fas fa-circle-check text-indigo-400 mr-2"></i>Custom Social Media UI Kits</li>
-                        <li><i class="fas fa-circle-check text-indigo-400 mr-2"></i>UI/UX Wireframes & Assets</li>
-                    </ul>
-                    <a href="#booking" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-2 group-hover:gap-3 transition-all">
-                        <span>Initiate Project</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- Service 5: Video Editing -->
-                <div class="glass-panel p-8 rounded-3xl border border-slate-800 hover:border-cyan-500/40 transition-all duration-300 group">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-all">
-                        <i class="fas fa-film text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-3">Video Editing</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed font-light mb-4">
-                        High-end post-production, cinematic visual styling, fast transitions, audio-syncing, and promotional reels structured to maximize client attention spans.
-                    </p>
-                    <ul class="space-y-2 text-xs text-slate-500 font-medium mb-6">
-                        <li><i class="fas fa-circle-check text-cyan-400 mr-2"></i>Premium Ad Campaigns & Reels</li>
-                        <li><i class="fas fa-circle-check text-cyan-400 mr-2"></i>Color Correction & SFX Design</li>
-                        <li><i class="fas fa-circle-check text-cyan-400 mr-2"></i>Dynamic Text & Vector Overlay</li>
-                    </ul>
-                    <a href="#booking" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-2 group-hover:gap-3 transition-all">
-                        <span>Initiate Project</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <!-- Service 6: BSCS Projects & Error Correction -->
-                <div class="glass-panel p-8 rounded-3xl border border-slate-800 hover:border-brand-gold/40 transition-all duration-300 group">
-                    <div class="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold mb-6 group-hover:scale-110 transition-all">
-                        <i class="fas fa-graduation-cap text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-3">BSCS Projects & Error Correction</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed font-light mb-4">
-                        Elite assistance for BSCS Final Year Projects (FYP). Comprehensive error correction, refactoring legacy codes, database optimizations, and structural debugging.
-                    </p>
-                    <ul class="space-y-2 text-xs text-slate-500 font-medium mb-6">
-                        <li><i class="fas fa-circle-check text-brand-gold mr-2"></i>BSCS FYP Implementation & Defense</li>
-                        <li><i class="fas fa-circle-check text-brand-gold mr-2"></i>Deep Error Correction & Bug Audits</li>
-                        <li><i class="fas fa-circle-check text-brand-gold mr-2"></i>Code Simplification & Documentation</li>
-                    </ul>
-                    <a href="#booking" class="text-xs font-semibold text-brand-gold hover:text-amber-300 flex items-center gap-2 group-hover:gap-3 transition-all">
-                        <span>Initiate Project</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
+            <!-- Services Grid (rendered from SERVICES) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="services-grid"></div>
         </div>
     </section>
 
@@ -580,113 +374,11 @@
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
-                <span class="text-xs font-semibold text-brand-gold tracking-widest uppercase">Transparent Estimates</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Investment Plans in PKR</h2>
-                <div class="h-1.5 w-16 bg-gradient-to-r from-brand-gold to-amber-500 mx-auto rounded-full"></div>
-                <p class="text-slate-400 font-light">
-                    Providing predictable pricing metrics scaled to local and corporate budgets. Standard estimations outlined below in Pakistani Rupees.
-                </p>
-            </div>
+            <!-- Section Header (rendered from SECTION_HEADERS.pricing) -->
+            <div data-section-header="pricing"></div>
 
-            <!-- Pricing Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-                
-                <!-- Package 1: Creative Essentials -->
-                <div class="glass-panel p-8 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all duration-300 relative group">
-                    <div>
-                        <div class="flex justify-between items-start mb-6">
-                            <div>
-                                <h3 class="font-display font-bold text-lg text-slate-300">Creative Essentials</h3>
-                                <p class="text-xs text-slate-500 mt-1">Design, Assets & Quick Edits</p>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] text-slate-400 font-bold uppercase tracking-wider">Basic</span>
-                        </div>
-                        <div class="mb-6">
-                            <span class="text-3xl font-extrabold text-white font-display">Rs. 15,000</span>
-                            <span class="text-xs text-slate-500 font-medium"> / starting rate</span>
-                        </div>
-                        <p class="text-xs text-slate-400 mb-6 font-light">Ideal for businesses requiring immediate branding components, high-quality video updates, or graphic assets.</p>
-                        <ul class="space-y-3 text-xs text-slate-400 border-t border-slate-800/80 pt-6">
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Graphic Design & Custom Logos</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Social Media Posts & Vector Art</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Standard Video Editing & Reels</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Quick Code Bug & Error Correction</li>
-                        </ul>
-                    </div>
-                    <div class="mt-8">
-                        <a href="#booking" class="block w-full text-center py-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-semibold rounded-xl transition-all">
-                            Select Starter Plan
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Package 2: Systems Core (Recommended) -->
-                <div class="glass-panel p-8 rounded-3xl border border-indigo-500/30 flex flex-col justify-between hover:border-indigo-500/50 transition-all duration-300 relative group shadow-xl shadow-indigo-950/15">
-                    <!-- Recommended Badge -->
-                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full text-[10px] font-bold uppercase tracking-wider text-white shadow-md">
-                        Most Popular Solution
-                    </div>
-                    <div>
-                        <div class="flex justify-between items-start mb-6">
-                            <div>
-                                <h3 class="font-display font-bold text-lg text-white">Systems & Software Core</h3>
-                                <p class="text-xs text-indigo-400 mt-1">Full Web, Apps & Student FYP</p>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-md bg-indigo-950/40 border border-indigo-800/40 text-[10px] text-indigo-300 font-bold uppercase tracking-wider">Premium</span>
-                        </div>
-                        <div class="mb-6">
-                            <span class="text-3xl font-extrabold text-white font-display">Rs. 45,000</span>
-                            <span class="text-xs text-indigo-400 font-medium"> / dynamic system</span>
-                        </div>
-                        <p class="text-xs text-slate-300 mb-6 font-light">Custom tailormade solution configured specifically for scalable platforms, BSCS FYP completions, and dynamic web ecosystems.</p>
-                        <ul class="space-y-3 text-xs text-slate-300 border-t border-slate-800/80 pt-6">
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Full Front-End & Back-End Systems</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> BSCS FYP Complete Implementation</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Detailed Error Auditing & Refactoring</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Secure API & Custom Database Architecture</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> 14 Days Post-Launch Optimization Support</li>
-                        </ul>
-                    </div>
-                    <div class="mt-8">
-                        <a href="#booking" class="block w-full text-center py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-lg shadow-indigo-600/20 transition-all">
-                            Secure Core Strategy Plan
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Package 3: Enterprise Bespoke -->
-                <div class="glass-panel p-8 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all duration-300 relative group">
-                    <div>
-                        <div class="flex justify-between items-start mb-6">
-                            <div>
-                                <h3 class="font-display font-bold text-lg text-slate-300">Enterprise Bespoke</h3>
-                                <p class="text-xs text-slate-500 mt-1">Multi-Platform Ecosystems</p>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] text-slate-400 font-bold uppercase tracking-wider">Custom</span>
-                        </div>
-                        <div class="mb-6">
-                            <span class="text-3xl font-extrabold text-brand-gold font-display">Rs. 120,000+</span>
-                            <span class="text-xs text-slate-500 font-medium"> / project value</span>
-                        </div>
-                        <p class="text-xs text-slate-400 mb-6 font-light">Custom architectural planning built for high load demands, cross-platform Android & iOS apps, and comprehensive integrations.</p>
-                        <ul class="space-y-3 text-xs text-slate-400 border-t border-slate-800/80 pt-6">
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-gold text-[10px]"></i> Native / Cross-Platform Mobile Apps</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-gold text-[10px]"></i> Massive System Database Redundancies</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-gold text-[10px]"></i> Advanced Promotional Cinematic Campaigns</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-gold text-[10px]"></i> Fully Managed Deployments & Scalability</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand-gold text-[10px]"></i> 24/7 Dedicated Priority Hotline Channel</li>
-                        </ul>
-                    </div>
-                    <div class="mt-8">
-                        <a href="#booking" class="block w-full text-center py-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-semibold rounded-xl transition-all">
-                            Request Custom Quote
-                        </a>
-                    </div>
-                </div>
-
-            </div>
+            <!-- Pricing Grid (rendered from PRICING_PLANS) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch" id="pricing-grid"></div>
         </div>
     </section>
 
@@ -899,44 +591,8 @@
     <!-- CONTACT SECTION -->
     <section id="contact" class="py-24 relative overflow-hidden bg-slate-900/10 border-t border-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="glass-panel p-8 rounded-2xl border border-slate-800 flex items-start gap-4 hover:border-slate-700 transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 flex-shrink-0 text-xl">
-                        <i class="far fa-envelope-open"></i>
-                    </div>
-                    <div>
-                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Email Inquiries</span>
-                        <a href="mailto:mbdevelopers.info@gmail.com" class="text-sm font-semibold text-white hover:text-indigo-400 transition-colors block">mbdevelopers.info@gmail.com</a>
-                        <span class="text-[11px] text-slate-500 block mt-2">Expect comprehensive strategy layout responses within 12 hours.</span>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="glass-panel p-8 rounded-2xl border border-slate-800 flex items-start gap-4 hover:border-slate-700 transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 flex-shrink-0 text-xl">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <div>
-                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">WhatsApp Escalation</span>
-                        <a href="https://wa.me/923700980296" target="_blank" class="text-sm font-semibold text-white hover:text-emerald-400 transition-colors block">+92 370 0980296</a>
-                        <span class="text-[11px] text-slate-500 block mt-2">Dynamic real-time consultation directly configured with the core agency.</span>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="glass-panel p-8 rounded-2xl border border-slate-800 flex items-start gap-4 hover:border-slate-700 transition-all md:col-span-2 lg:col-span-1">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 flex-shrink-0 text-xl">
-                        <i class="fas fa-globe-asia"></i>
-                    </div>
-                    <div>
-                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">HQ / Global Availability</span>
-                        <span class="text-sm font-semibold text-white block">Operating Remotely Worldwide</span>
-                        <span class="text-[11px] text-slate-500 block mt-2">Serving digital visionaries throughout Asia, Europe, and Americas.</span>
-                    </div>
-                </div>
-            </div>
+            <!-- Grid (rendered from CONTACT_CARDS) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="contact-grid"></div>
         </div>
     </section>
 
@@ -1032,6 +688,204 @@
         </button>
     </div>
 
+    <!-- SHARED DATA + COMPONENT RENDERING UTILITIES -->
+    <script>
+
+        // Small DOM helpers shared across the page
+        const $ = (selector, ctx = document) => ctx.querySelector(selector);
+        const $$ = (selector, ctx = document) => Array.from(ctx.querySelectorAll(selector));
+
+        // Single source of truth for agency contact details (previously hard-coded in many places)
+        const CONTACT = {
+            email: 'mbdevelopers.info@gmail.com',
+            phoneDisplay: '+92 370 0980296',
+            phoneIntl: '923700980296',
+            waHref: 'https://wa.me/923700980296',
+            founder: 'Ch Munsif Raza Bandesha',
+        };
+
+        // Generic "render a list of items into a container using a template" utility
+        function renderList(target, items, template) {
+            const node = typeof target === 'string' ? document.getElementById(target) : target;
+            if (node) node.innerHTML = items.map(template).join('');
+        }
+
+        /* ---------- Navigation ---------- */
+        const NAV_LINKS = [
+            { href: '#about-founder', label: 'The Founder' },
+            { href: '#mission', label: 'Our Mission' },
+            { href: '#services', label: 'Services' },
+            { href: '#pricing', label: 'Pricing' },
+            { href: '#booking', label: 'Booking' },
+            { href: '#contact', label: 'Contact' },
+        ];
+        const desktopNavLink = (l) => `<a href="${l.href}" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">${l.label}</a>`;
+        const mobileNavLink = (l) => `<a href="${l.href}" class="text-slate-300 hover:text-white font-medium py-2 border-b border-slate-800/50 mobile-link">${l.label}</a>`;
+
+        /* ---------- Section headers ---------- */
+        const SECTION_HEADERS = {
+            mission: { eyebrow: 'The MB Core Creed', eyebrowColor: 'text-cyan-400', title: 'Our Mission & Strategic Vision', divider: 'from-indigo-500 to-cyan-400', desc: "We aren't just coding software. We are actively shaping and building the future foundations of global digital transformation." },
+            services: { eyebrow: 'Engineered to Win', eyebrowColor: 'text-indigo-400', title: 'Architectural Agency Competencies', divider: 'from-indigo-500 to-cyan-400', desc: 'Explore our specialized domains of deployment. We bring premium technical frameworks and creative capabilities to accelerate your digital and academic journey.' },
+            pricing: { eyebrow: 'Transparent Estimates', eyebrowColor: 'text-brand-gold', title: 'Investment Plans in PKR', divider: 'from-brand-gold to-amber-500', desc: 'Providing predictable pricing metrics scaled to local and corporate budgets. Standard estimations outlined below in Pakistani Rupees.' },
+        };
+        const sectionHeader = (h) => `
+                <span class="text-xs font-semibold ${h.eyebrowColor} tracking-widest uppercase">${h.eyebrow}</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">${h.title}</h2>
+                <div class="h-1.5 w-16 bg-gradient-to-r ${h.divider} mx-auto rounded-full"></div>
+                <p class="text-slate-400 font-light">
+                    ${h.desc}
+                </p>`;
+
+        /* ---------- Mission & Vision boxes ---------- */
+        const MISSION_BOXES = [
+            { hoverBorder: 'hover:border-indigo-500/30', glow: 'bg-indigo-600/5', glowHover: 'group-hover:bg-indigo-600/10', iconBg: 'bg-indigo-500/10', accent: 'text-indigo-400', icon: 'fa-rocket', title: 'Our Mission', body: 'To develop high-performing, robust, and secure digital applications that accelerate commercial prosperity for visionary businesses globally. We strive to simplify complex systems through cutting-edge architectures, empowering companies of all sizes to leverage elite-grade engineering models confidently.', footer: 'Architecting high efficiency' },
+            { hoverBorder: 'hover:border-cyan-500/30', glow: 'bg-cyan-500/5', glowHover: 'group-hover:bg-cyan-500/10', iconBg: 'bg-cyan-500/10', accent: 'text-cyan-400', icon: 'fa-eye', title: 'Our Vision', body: 'To serve as a premier global hub of elite design standards, engineering excellence, and game-changing technology innovation. Under the strategic command of Ch Munsif Raza Bandesha, MB Developers aims to pave the path for next-generation platforms, cloud architectures, and user-centric software paradigms.', footer: 'Pioneering new standards' },
+        ];
+        const missionBox = (m) => `
+                <div class="glass-panel p-8 sm:p-10 rounded-3xl border border-slate-800 flex flex-col justify-between ${m.hoverBorder} transition-all duration-300 relative group">
+                    <div class="absolute top-0 right-0 w-32 h-32 ${m.glow} rounded-full blur-2xl ${m.glowHover} transition-colors"></div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl ${m.iconBg} flex items-center justify-center mb-8">
+                            <i class="fas ${m.icon} text-2xl ${m.accent}"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white mb-4">${m.title}</h3>
+                        <p class="text-slate-300 font-light leading-relaxed">
+                            ${m.body}
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-slate-800/60 flex items-center gap-2 ${m.accent} text-sm font-semibold">
+                        <span>${m.footer}</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </div>
+                </div>`;
+
+        /* ---------- Pillars of excellence ---------- */
+        const PILLARS = [
+            { color: 'text-brand-gold', icon: 'fa-fingerprint', title: 'Absolute Integrity', desc: 'Honesty, compliance, and architectural safety govern every database and code segment we ship.' },
+            { color: 'text-indigo-400', icon: 'fa-brain', title: 'Creative Innovation', desc: 'We utilize modern programming languages and modular structures to design unique system solutions.' },
+            { color: 'text-cyan-400', icon: 'fa-bolt', title: 'Velocity & Scale', desc: 'Swift implementation cycles paired with extreme capability to transition into massive user loads.' },
+            { color: 'text-emerald-400', icon: 'fa-user-friends', title: 'Client Focus', desc: 'Your vision drives our algorithms. We offer exhaustive collaborative support at every stage.' },
+        ];
+        const pillarCard = (p) => `
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:-translate-y-1 transition-all duration-300">
+                    <div class="${p.color} text-lg mb-3"><i class="fas ${p.icon}"></i></div>
+                    <span class="block text-sm font-bold text-white uppercase tracking-wider mb-2">${p.title}</span>
+                    <p class="text-xs text-slate-400">${p.desc}</p>
+                </div>`;
+
+        /* ---------- Services ---------- */
+        const SERVICE_THEMES = {
+            indigo: { hoverBorder: 'hover:border-indigo-500/40', iconBg: 'bg-indigo-500/10', text: 'text-indigo-400', linkHover: 'hover:text-indigo-300' },
+            cyan: { hoverBorder: 'hover:border-cyan-500/40', iconBg: 'bg-cyan-500/10', text: 'text-cyan-400', linkHover: 'hover:text-cyan-300' },
+            gold: { hoverBorder: 'hover:border-brand-gold/40', iconBg: 'bg-brand-gold/10', text: 'text-brand-gold', linkHover: 'hover:text-amber-300' },
+        };
+        const SERVICES = [
+            { theme: 'indigo', icon: 'fa-code', title: 'Front-End Development', desc: 'Immersive, beautiful, and fluid digital interfaces built with modern technologies. Highly optimized, responsive layout design with pixel-perfect attention to detail.', features: ['Tailwind CSS & UI Frameworks', 'Single Page Apps (React/HTML5)', 'Micro-Animations & Fast Loads'] },
+            { theme: 'cyan', icon: 'fa-server', title: 'Back-End Engineering', desc: 'Robust database systems, server architecture, and custom application programming interfaces (APIs) built to operate with bulletproof reliability and scaling.', features: ['Database Architecture & Optimization', 'Secure REST & GraphQL APIs', 'Server-Side Core Logic'] },
+            { theme: 'gold', icon: 'fa-mobile-alt', title: 'Mobile Architectures', desc: 'Frictionless application environments compiled cleanly for iOS & Android systems. Native reliability matching high performance logic flows.', features: ['Cross-Platform Development', 'Native iOS & Android Flows', 'Slick UI/UX Transitions'] },
+            { theme: 'indigo', icon: 'fa-palette', title: 'Graphic Designing', desc: 'Custom visual branding assets, UI layouts, high-impact marketing designs, logos, and identity packs created to distinguish your business presence globally.', features: ['Corporate Identity & Vector Logos', 'Custom Social Media UI Kits', 'UI/UX Wireframes & Assets'] },
+            { theme: 'cyan', icon: 'fa-film', title: 'Video Editing', desc: 'High-end post-production, cinematic visual styling, fast transitions, audio-syncing, and promotional reels structured to maximize client attention spans.', features: ['Premium Ad Campaigns & Reels', 'Color Correction & SFX Design', 'Dynamic Text & Vector Overlay'] },
+            { theme: 'gold', icon: 'fa-graduation-cap', title: 'BSCS Projects & Error Correction', desc: 'Elite assistance for BSCS Final Year Projects (FYP). Comprehensive error correction, refactoring legacy codes, database optimizations, and structural debugging.', features: ['BSCS FYP Implementation & Defense', 'Deep Error Correction & Bug Audits', 'Code Simplification & Documentation'] },
+        ];
+        const serviceCard = (s) => {
+            const t = SERVICE_THEMES[s.theme];
+            return `
+                <div class="glass-panel p-8 rounded-3xl border border-slate-800 ${t.hoverBorder} transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl ${t.iconBg} flex items-center justify-center ${t.text} mb-6 group-hover:scale-110 transition-all">
+                        <i class="fas ${s.icon} text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">${s.title}</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed font-light mb-4">
+                        ${s.desc}
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-500 font-medium mb-6">
+                        ${s.features.map((f) => `<li><i class="fas fa-circle-check ${t.text} mr-2"></i>${f}</li>`).join('')}
+                    </ul>
+                    <a href="#booking" class="text-xs font-semibold ${t.text} ${t.linkHover} flex items-center gap-2 group-hover:gap-3 transition-all">
+                        <span>Initiate Project</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>`;
+        };
+
+        /* ---------- Pricing plans ---------- */
+        const PRICING_PLANS = [
+            { featured: false, title: 'Creative Essentials', titleColor: 'text-slate-300', subtitle: 'Design, Assets & Quick Edits', subtitleColor: 'text-slate-500', tag: 'Basic', tagClass: 'bg-slate-900 border border-slate-800 text-slate-400', price: 'Rs. 15,000', priceColor: 'text-white', rate: ' / starting rate', rateColor: 'text-slate-500', desc: 'Ideal for businesses requiring immediate branding components, high-quality video updates, or graphic assets.', descColor: 'text-slate-400', featureColor: 'text-slate-400', check: 'text-indigo-400', features: ['Graphic Design & Custom Logos', 'Social Media Posts & Vector Art', 'Standard Video Editing & Reels', 'Quick Code Bug & Error Correction'], cta: 'Select Starter Plan', ctaClass: 'bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300' },
+            { featured: true, title: 'Systems & Software Core', titleColor: 'text-white', subtitle: 'Full Web, Apps & Student FYP', subtitleColor: 'text-indigo-400', tag: 'Premium', tagClass: 'bg-indigo-950/40 border border-indigo-800/40 text-indigo-300', price: 'Rs. 45,000', priceColor: 'text-white', rate: ' / dynamic system', rateColor: 'text-indigo-400', desc: 'Custom tailormade solution configured specifically for scalable platforms, BSCS FYP completions, and dynamic web ecosystems.', descColor: 'text-slate-300', featureColor: 'text-slate-300', check: 'text-indigo-400', features: ['Full Front-End & Back-End Systems', 'BSCS FYP Complete Implementation', 'Detailed Error Auditing & Refactoring', 'Secure API & Custom Database Architecture', '14 Days Post-Launch Optimization Support'], cta: 'Secure Core Strategy Plan', ctaClass: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/20' },
+            { featured: false, title: 'Enterprise Bespoke', titleColor: 'text-slate-300', subtitle: 'Multi-Platform Ecosystems', subtitleColor: 'text-slate-500', tag: 'Custom', tagClass: 'bg-slate-900 border border-slate-800 text-slate-400', price: 'Rs. 120,000+', priceColor: 'text-brand-gold', rate: ' / project value', rateColor: 'text-slate-500', desc: 'Custom architectural planning built for high load demands, cross-platform Android & iOS apps, and comprehensive integrations.', descColor: 'text-slate-400', featureColor: 'text-slate-400', check: 'text-brand-gold', features: ['Native / Cross-Platform Mobile Apps', 'Massive System Database Redundancies', 'Advanced Promotional Cinematic Campaigns', 'Fully Managed Deployments & Scalability', '24/7 Dedicated Priority Hotline Channel'], cta: 'Request Custom Quote', ctaClass: 'bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300' },
+        ];
+        const pricingCard = (p) => {
+            const outer = p.featured
+                ? 'glass-panel p-8 rounded-3xl border border-indigo-500/30 flex flex-col justify-between hover:border-indigo-500/50 transition-all duration-300 relative group shadow-xl shadow-indigo-950/15'
+                : 'glass-panel p-8 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all duration-300 relative group';
+            const badge = p.featured
+                ? `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full text-[10px] font-bold uppercase tracking-wider text-white shadow-md">
+                        Most Popular Solution
+                    </div>`
+                : '';
+            return `
+                <div class="${outer}">
+                    ${badge}
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="font-display font-bold text-lg ${p.titleColor}">${p.title}</h3>
+                                <p class="text-xs ${p.subtitleColor} mt-1">${p.subtitle}</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md ${p.tagClass} text-[10px] font-bold uppercase tracking-wider">${p.tag}</span>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-3xl font-extrabold ${p.priceColor} font-display">${p.price}</span>
+                            <span class="text-xs ${p.rateColor} font-medium">${p.rate}</span>
+                        </div>
+                        <p class="text-xs ${p.descColor} mb-6 font-light">${p.desc}</p>
+                        <ul class="space-y-3 text-xs ${p.featureColor} border-t border-slate-800/80 pt-6">
+                            ${p.features.map((f) => `<li class="flex items-center gap-2"><i class="fas fa-check ${p.check} text-[10px]"></i> ${f}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <a href="#booking" class="block w-full text-center py-3 ${p.ctaClass} text-xs font-semibold rounded-xl transition-all">
+                            ${p.cta}
+                        </a>
+                    </div>
+                </div>`;
+        };
+
+        /* ---------- Contact cards ---------- */
+        const CONTACT_CARDS = [
+            { iconBg: 'bg-indigo-500/10', iconText: 'text-indigo-400', icon: 'far fa-envelope-open', extra: '', label: 'Email Inquiries', value: `<a href="mailto:${CONTACT.email}" class="text-sm font-semibold text-white hover:text-indigo-400 transition-colors block">${CONTACT.email}</a>`, note: 'Expect comprehensive strategy layout responses within 12 hours.' },
+            { iconBg: 'bg-emerald-500/10', iconText: 'text-emerald-400', icon: 'fab fa-whatsapp', extra: '', label: 'WhatsApp Escalation', value: `<a href="${CONTACT.waHref}" target="_blank" class="text-sm font-semibold text-white hover:text-emerald-400 transition-colors block">${CONTACT.phoneDisplay}</a>`, note: 'Dynamic real-time consultation directly configured with the core agency.' },
+            { iconBg: 'bg-cyan-500/10', iconText: 'text-cyan-400', icon: 'fas fa-globe-asia', extra: ' md:col-span-2 lg:col-span-1', label: 'HQ / Global Availability', value: `<span class="text-sm font-semibold text-white block">Operating Remotely Worldwide</span>`, note: 'Serving digital visionaries throughout Asia, Europe, and Americas.' },
+        ];
+        const contactCard = (c) => `
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 flex items-start gap-4 hover:border-slate-700 transition-all${c.extra}">
+                    <div class="w-12 h-12 rounded-xl ${c.iconBg} flex items-center justify-center ${c.iconText} flex-shrink-0 text-xl">
+                        <i class="${c.icon}"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">${c.label}</span>
+                        ${c.value}
+                        <span class="text-[11px] text-slate-500 block mt-2">${c.note}</span>
+                    </div>
+                </div>`;
+
+        /* ---------- Render everything ---------- */
+        renderList('desktop-nav-links', NAV_LINKS, desktopNavLink);
+        renderList('mobile-nav-links', NAV_LINKS, mobileNavLink);
+        renderList('mission-boxes', MISSION_BOXES, missionBox);
+        renderList('pillars-grid', PILLARS, pillarCard);
+        renderList('services-grid', SERVICES, serviceCard);
+        renderList('pricing-grid', PRICING_PLANS, pricingCard);
+        renderList('contact-grid', CONTACT_CARDS, contactCard);
+
+        $$('[data-section-header]').forEach((node) => {
+            const cfg = SECTION_HEADERS[node.dataset.sectionHeader];
+            if (!cfg) return;
+            node.className = 'text-center max-w-3xl mx-auto space-y-4 mb-20';
+            node.innerHTML = sectionHeader(cfg);
+        });
+    </script>
+
     <!-- INTERACTIVE JAVASCRIPT LOGIC -->
     <script>
 
@@ -1097,125 +951,128 @@
         // Temp storage holding submission context for modal triggers
         let currentSubmissionContext = null;
 
+        // Shared appointment field metadata: single source of truth for the fields
+        // rendered in the modal summary, the mailto body, and the WhatsApp message.
+        const APPOINTMENT_FIELDS = [
+            { key: 'name', mailLabel: 'Client Name', waLabel: 'Client Name', summaryLabel: 'CLIENT' },
+            { key: 'email', mailLabel: 'Client Email', waLabel: 'Client Email' },
+            { key: 'phone', mailLabel: 'Client Phone', waLabel: 'Phone', summaryLabel: 'CONTACT' },
+            { key: 'service', mailLabel: 'Required Competency', waLabel: 'Requested Service', summaryLabel: 'SERVICE' },
+            { key: 'budget', mailLabel: 'Target Launch Budget', waLabel: 'Calculated Budget', summaryLabel: 'BUDGET' },
+            { key: 'date', mailLabel: 'Requested Booking Date', waLabel: 'Target Date', summaryLabel: 'DATE DESIRED' },
+        ];
+
+        // Read the appointment form into a plain object keyed by field name
+        function readAppointmentForm() {
+            return {
+                name: $('#form-name').value,
+                email: $('#form-email').value,
+                phone: $('#form-phone').value,
+                service: $('#form-service').value,
+                date: $('#form-date').value,
+                budget: $('#form-budget').value || 'Unspecified (PKR)',
+                details: $('#form-details').value,
+            };
+        }
+
+        // Build the field lines for a dispatch message ('mail' or 'wa' formatting)
+        function buildAppointmentLines(ctx, format) {
+            return APPOINTMENT_FIELDS.map((f) => {
+                const label = format === 'wa' ? f.waLabel : f.mailLabel;
+                return format === 'wa' ? `• *${label}:* ${ctx[f.key]}` : `${label}: ${ctx[f.key]}`;
+            }).join('\n');
+        }
+
         // Appointment Submission handler
         function submitAppointment(event) {
             event.preventDefault();
 
-            // Read variables from input fields
-            const name = document.getElementById('form-name').value;
-            const email = document.getElementById('form-email').value;
-            const phone = document.getElementById('form-phone').value;
-            const service = document.getElementById('form-service').value;
-            const date = document.getElementById('form-date').value;
-            const budget = document.getElementById('form-budget').value || 'Unspecified (PKR)';
-            const details = document.getElementById('form-details').value;
-            
-            // Capture transmission type
-            const dispatchMethod = document.querySelector('input[name="dispatch_type"]:checked').value;
+            const ctx = readAppointmentForm();
+            currentSubmissionContext = ctx;
 
-            // Package metadata
-            currentSubmissionContext = {
-                name, email, phone, service, date, budget, details
-            };
+            // Capture transmission type
+            const dispatchMethod = $('input[name="dispatch_type"]:checked').value;
 
             // Log submission in terminal
             terminalPrint(`⏳ INCOMING DEPLOYMENT PACKET SUBMITTED...`, 'warning');
-            terminalPrint(`👤 SENDER: ${name} (${email})`);
-            terminalPrint(`💼 INTENDED CORE: ${service} with target budget of ${budget}`);
-            terminalPrint(`📬 DESTINATION DIRECTIVE: Routing notification directly to mbdevelopers.info@gmail.com`);
+            terminalPrint(`👤 SENDER: ${ctx.name} (${ctx.email})`);
+            terminalPrint(`💼 INTENDED CORE: ${ctx.service} with target budget of ${ctx.budget}`);
+            terminalPrint(`📬 DESTINATION DIRECTIVE: Routing notification directly to ${CONTACT.email}`);
 
-            // Generate content for modal view
-            const modalContent = document.getElementById('modal-summary-content');
-            modalContent.innerHTML = `
-                <div><span class="text-indigo-400 font-bold">CLIENT:</span> ${name}</div>
-                <div><span class="text-indigo-400 font-bold">CONTACT:</span> ${phone}</div>
-                <div><span class="text-indigo-400 font-bold">SERVICE:</span> ${service}</div>
-                <div><span class="text-indigo-400 font-bold">BUDGET:</span> ${budget}</div>
-                <div><span class="text-indigo-400 font-bold">DATE DESIRED:</span> ${date}</div>
-            `;
+            // Generate content for modal view from the shared field metadata
+            $('#modal-summary-content').innerHTML = APPOINTMENT_FIELDS
+                .filter((f) => f.summaryLabel)
+                .map((f) => `<div><span class="text-indigo-400 font-bold">${f.summaryLabel}:</span> ${ctx[f.key]}</div>`)
+                .join('');
 
             // Display success terminal line
             terminalPrint(`✔ DISPATCH PACKET VALIDATED successfully. Real-time logging complete.`, 'success');
 
             // Trigger visual modal
-            const modal = document.getElementById('success-modal');
-            modal.classList.remove('hidden');
+            $('#success-modal').classList.remove('hidden');
 
             // Handle direct automated transmission routing based on selection
             if (dispatchMethod === 'whatsapp') {
-                // Focus user on WhatsApp Confirmation
-                document.getElementById('modal-email-btn').classList.add('opacity-40');
-                document.getElementById('modal-wa-btn').classList.remove('opacity-40');
+                $('#modal-email-btn').classList.add('opacity-40');
+                $('#modal-wa-btn').classList.remove('opacity-40');
             } else {
-                document.getElementById('modal-email-btn').classList.remove('opacity-40');
-                document.getElementById('modal-wa-btn').classList.remove('opacity-40');
+                $('#modal-email-btn').classList.remove('opacity-40');
+                $('#modal-wa-btn').classList.remove('opacity-40');
             }
         }
 
         // Close booking notification modal
         function closeModal() {
-            document.getElementById('success-modal').classList.add('hidden');
+            $('#success-modal').classList.add('hidden');
             // reset form gracefully
-            document.getElementById('appointment-form').reset();
+            $('#appointment-form').reset();
         }
 
         // Formats raw data parameters into standard mailto dynamic link triggering user mail application
         function openMailto() {
             if (!currentSubmissionContext) return;
-            
-            const targetEmail = 'mbdevelopers.info@gmail.com';
-            const subject = encodeURIComponent(`New Consultation Booking Request - ${currentSubmissionContext.name}`);
-            
+            const ctx = currentSubmissionContext;
+
+            const subject = encodeURIComponent(`New Consultation Booking Request - ${ctx.name}`);
             const body = encodeURIComponent(
                 `MB DEVELOPERS - INCOMING APPOINTMENT DISPATCH\n` +
                 `=========================================\n\n` +
-                `Founder Attention: Ch Munsif Raza Bandesha\n\n` +
-                `Client Name: ${currentSubmissionContext.name}\n` +
-                `Client Email: ${currentSubmissionContext.email}\n` +
-                `Client Phone: ${currentSubmissionContext.phone}\n` +
-                `Required Competency: ${currentSubmissionContext.service}\n` +
-                `Target Launch Budget: ${currentSubmissionContext.budget}\n` +
-                `Requested Booking Date: ${currentSubmissionContext.date}\n\n` +
+                `Founder Attention: ${CONTACT.founder}\n\n` +
+                buildAppointmentLines(ctx, 'mail') + `\n\n` +
                 `Project Specifications:\n` +
                 `-----------------------------------------\n` +
-                `${currentSubmissionContext.details}\n\n` +
+                `${ctx.details}\n\n` +
                 `=========================================\n` +
                 `Submitted via MB Developers Digital Matrix Web-Portal.`
             );
 
             // Trigger redirection to standard client mail application pre-filled to target mail
-            window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-            
-            terminalPrint(`✉ TRANSMISSION COMPLETED: Mail app triggered to submit notification to ${targetEmail}.`, 'success');
+            window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+
+            terminalPrint(`✉ TRANSMISSION COMPLETED: Mail app triggered to submit notification to ${CONTACT.email}.`, 'success');
             closeModal();
         }
 
         // Formats data parameters and directly triggers WhatsApp api messaging dispatch to configured mobile endpoint
         function openWhatsApp() {
             if (!currentSubmissionContext) return;
+            const ctx = currentSubmissionContext;
 
-            const targetPhone = '923700980296'; // Standard international format
-            
             const message = encodeURIComponent(
                 `*MB DEVELOPERS - INCOMING APPOINTMENT DESIGNATION*\n` +
                 `-----------------------------------------\n` +
-                `*Attention:* Ch Munsif Raza Bandesha\n\n` +
-                `• *Client Name:* ${currentSubmissionContext.name}\n` +
-                `• *Client Email:* ${currentSubmissionContext.email}\n` +
-                `• *Phone:* ${currentSubmissionContext.phone}\n` +
-                `• *Requested Service:* ${currentSubmissionContext.service}\n` +
-                `• *Calculated Budget:* ${currentSubmissionContext.budget}\n` +
-                `• *Target Date:* ${currentSubmissionContext.date}\n\n` +
+                `*Attention:* ${CONTACT.founder}\n\n` +
+                buildAppointmentLines(ctx, 'wa') + `\n\n` +
                 `*Project Scope Details:*\n` +
-                `_"${currentSubmissionContext.details}"_\n` +
+                `_"${ctx.details}"_\n` +
                 `-----------------------------------------\n` +
                 `Sent via MB Developers Web Assistant.`
             );
 
             // Open international WhatsApp messaging API link to chat directly with provided number
-            window.open(`https://api.whatsapp.com/send?phone=${targetPhone}&text=${message}`, '_blank');
-            
-            terminalPrint(`❇ WHATSAPP CHANNEL OPENED: Message redirected with structured payload to +92 370 0980296.`, 'success');
+            window.open(`https://api.whatsapp.com/send?phone=${CONTACT.phoneIntl}&text=${message}`, '_blank');
+
+            terminalPrint(`❇ WHATSAPP CHANNEL OPENED: Message redirected with structured payload to ${CONTACT.phoneDisplay}.`, 'success');
             closeModal();
         }
     </script>
