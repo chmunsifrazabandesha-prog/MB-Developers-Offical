@@ -1035,9 +1035,41 @@
     <!-- INTERACTIVE JAVASCRIPT LOGIC -->
     <script>
 
+        // Surface otherwise-swallowed runtime errors to the user-facing terminal
+        // and the console, instead of letting them fail silently.
+        window.addEventListener('error', (event) => {
+            reportError(event.error || event.message, 'Unexpected runtime error');
+        });
+        window.addEventListener('unhandledrejection', (event) => {
+            reportError(event.reason, 'Unhandled promise rejection');
+        });
+
+        // Central error reporter: logs to the console and, when the terminal
+        // widget is available, echoes a visible red line to the user.
+        function reportError(error, context = 'Error') {
+            const detail = (error && error.message) ? error.message : String(error);
+            console.error(`${context}:`, error);
+            try {
+                terminalPrint(`✖ ${context}: ${detail}`, 'error');
+            } catch (loggingError) {
+                console.error('Failed to write error to terminal log:', loggingError);
+            }
+        }
+
+        // Resolves a required DOM element, throwing a clear, propagatable error
+        // rather than yielding null and causing an opaque TypeError downstream.
+        function getRequiredElement(id) {
+            const element = document.getElementById(id);
+            if (!element) {
+                throw new Error(`Required element "#${id}" was not found in the DOM.`);
+            }
+            return element;
+        }
+
         // Sticky Header Transition
         window.addEventListener('scroll', () => {
             const header = document.getElementById('main-header');
+            if (!header) return;
             if (window.scrollY > 50) {
                 header.classList.add('py-1', 'shadow-xl', 'bg-slate-950/95');
                 header.classList.remove('bg-slate-950/65');
@@ -1050,20 +1082,23 @@
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
 
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
             });
-        });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
 
         // Live System Clock inside terminal
         function updateSystemTime() {
             const timeDisplay = document.getElementById('current-system-time');
+            if (!timeDisplay) return;
             const now = new Date();
             timeDisplay.textContent = now.toUTCString();
         }
@@ -1073,17 +1108,23 @@
         // WhatsApp Floating widget toggle
         function toggleWaPopup() {
             const popup = document.getElementById('wa-popup');
+            if (!popup) return;
             popup.classList.toggle('hidden');
         }
 
         // Terminal Log helper
         function terminalPrint(message, statusType = 'info') {
             const container = document.getElementById('terminal-content');
+            if (!container) {
+                console.log(`[terminal:${statusType}] ${message}`);
+                return;
+            }
             const timestamp = new Date().toLocaleTimeString();
             let colorClass = 'text-slate-400';
             
             if (statusType === 'success') colorClass = 'text-emerald-400 font-bold';
             if (statusType === 'warning') colorClass = 'text-yellow-400';
+            if (statusType === 'error') colorClass = 'text-red-400 font-bold';
             
             const logParagraph = document.createElement('p');
             logParagraph.className = colorClass;
@@ -1101,68 +1142,86 @@
         function submitAppointment(event) {
             event.preventDefault();
 
-            // Read variables from input fields
-            const name = document.getElementById('form-name').value;
-            const email = document.getElementById('form-email').value;
-            const phone = document.getElementById('form-phone').value;
-            const service = document.getElementById('form-service').value;
-            const date = document.getElementById('form-date').value;
-            const budget = document.getElementById('form-budget').value || 'Unspecified (PKR)';
-            const details = document.getElementById('form-details').value;
-            
-            // Capture transmission type
-            const dispatchMethod = document.querySelector('input[name="dispatch_type"]:checked').value;
+            try {
+                // Read variables from input fields
+                const name = getRequiredElement('form-name').value;
+                const email = getRequiredElement('form-email').value;
+                const phone = getRequiredElement('form-phone').value;
+                const service = getRequiredElement('form-service').value;
+                const date = getRequiredElement('form-date').value;
+                const budget = getRequiredElement('form-budget').value || 'Unspecified (PKR)';
+                const details = getRequiredElement('form-details').value;
 
-            // Package metadata
-            currentSubmissionContext = {
-                name, email, phone, service, date, budget, details
-            };
+                // Capture transmission type (guard against no option being selected)
+                const dispatchInput = document.querySelector('input[name="dispatch_type"]:checked');
+                if (!dispatchInput) {
+                    throw new Error('No transmission dispatch method is selected.');
+                }
+                const dispatchMethod = dispatchInput.value;
 
-            // Log submission in terminal
-            terminalPrint(`⏳ INCOMING DEPLOYMENT PACKET SUBMITTED...`, 'warning');
-            terminalPrint(`👤 SENDER: ${name} (${email})`);
-            terminalPrint(`💼 INTENDED CORE: ${service} with target budget of ${budget}`);
-            terminalPrint(`📬 DESTINATION DIRECTIVE: Routing notification directly to mbdevelopers.info@gmail.com`);
+                // Package metadata
+                currentSubmissionContext = {
+                    name, email, phone, service, date, budget, details
+                };
 
-            // Generate content for modal view
-            const modalContent = document.getElementById('modal-summary-content');
-            modalContent.innerHTML = `
-                <div><span class="text-indigo-400 font-bold">CLIENT:</span> ${name}</div>
-                <div><span class="text-indigo-400 font-bold">CONTACT:</span> ${phone}</div>
-                <div><span class="text-indigo-400 font-bold">SERVICE:</span> ${service}</div>
-                <div><span class="text-indigo-400 font-bold">BUDGET:</span> ${budget}</div>
-                <div><span class="text-indigo-400 font-bold">DATE DESIRED:</span> ${date}</div>
-            `;
+                // Log submission in terminal
+                terminalPrint(`⏳ INCOMING DEPLOYMENT PACKET SUBMITTED...`, 'warning');
+                terminalPrint(`👤 SENDER: ${name} (${email})`);
+                terminalPrint(`💼 INTENDED CORE: ${service} with target budget of ${budget}`);
+                terminalPrint(`📬 DESTINATION DIRECTIVE: Routing notification directly to mbdevelopers.info@gmail.com`);
 
-            // Display success terminal line
-            terminalPrint(`✔ DISPATCH PACKET VALIDATED successfully. Real-time logging complete.`, 'success');
+                // Generate content for modal view
+                const modalContent = getRequiredElement('modal-summary-content');
+                modalContent.innerHTML = `
+                    <div><span class="text-indigo-400 font-bold">CLIENT:</span> ${name}</div>
+                    <div><span class="text-indigo-400 font-bold">CONTACT:</span> ${phone}</div>
+                    <div><span class="text-indigo-400 font-bold">SERVICE:</span> ${service}</div>
+                    <div><span class="text-indigo-400 font-bold">BUDGET:</span> ${budget}</div>
+                    <div><span class="text-indigo-400 font-bold">DATE DESIRED:</span> ${date}</div>
+                `;
 
-            // Trigger visual modal
-            const modal = document.getElementById('success-modal');
-            modal.classList.remove('hidden');
+                // Display success terminal line
+                terminalPrint(`✔ DISPATCH PACKET VALIDATED successfully. Real-time logging complete.`, 'success');
 
-            // Handle direct automated transmission routing based on selection
-            if (dispatchMethod === 'whatsapp') {
-                // Focus user on WhatsApp Confirmation
-                document.getElementById('modal-email-btn').classList.add('opacity-40');
-                document.getElementById('modal-wa-btn').classList.remove('opacity-40');
-            } else {
-                document.getElementById('modal-email-btn').classList.remove('opacity-40');
-                document.getElementById('modal-wa-btn').classList.remove('opacity-40');
+                // Trigger visual modal
+                getRequiredElement('success-modal').classList.remove('hidden');
+
+                // Handle direct automated transmission routing based on selection
+                const emailBtn = getRequiredElement('modal-email-btn');
+                const waBtn = getRequiredElement('modal-wa-btn');
+                if (dispatchMethod === 'whatsapp') {
+                    // Focus user on WhatsApp Confirmation
+                    emailBtn.classList.add('opacity-40');
+                    waBtn.classList.remove('opacity-40');
+                } else {
+                    emailBtn.classList.remove('opacity-40');
+                    waBtn.classList.remove('opacity-40');
+                }
+            } catch (error) {
+                // Surface the failure to the user rather than swallowing it, and
+                // avoid presenting a false "success" modal.
+                currentSubmissionContext = null;
+                reportError(error, 'Appointment submission failed');
             }
         }
 
         // Close booking notification modal
         function closeModal() {
-            document.getElementById('success-modal').classList.add('hidden');
+            const modal = document.getElementById('success-modal');
+            if (modal) modal.classList.add('hidden');
             // reset form gracefully
-            document.getElementById('appointment-form').reset();
+            const form = document.getElementById('appointment-form');
+            if (form) form.reset();
         }
 
         // Formats raw data parameters into standard mailto dynamic link triggering user mail application
         function openMailto() {
-            if (!currentSubmissionContext) return;
-            
+            if (!currentSubmissionContext) {
+                terminalPrint(`⚠ No submission is ready to dispatch. Please submit the form first.`, 'warning');
+                return;
+            }
+
+            try {
             const targetEmail = 'mbdevelopers.info@gmail.com';
             const subject = encodeURIComponent(`New Consultation Booking Request - ${currentSubmissionContext.name}`);
             
@@ -1185,15 +1244,22 @@
 
             // Trigger redirection to standard client mail application pre-filled to target mail
             window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-            
+
             terminalPrint(`✉ TRANSMISSION COMPLETED: Mail app triggered to submit notification to ${targetEmail}.`, 'success');
             closeModal();
+            } catch (error) {
+                reportError(error, 'Failed to open mail client');
+            }
         }
 
         // Formats data parameters and directly triggers WhatsApp api messaging dispatch to configured mobile endpoint
         function openWhatsApp() {
-            if (!currentSubmissionContext) return;
+            if (!currentSubmissionContext) {
+                terminalPrint(`⚠ No submission is ready to dispatch. Please submit the form first.`, 'warning');
+                return;
+            }
 
+            try {
             const targetPhone = '923700980296'; // Standard international format
             
             const message = encodeURIComponent(
@@ -1213,10 +1279,19 @@
             );
 
             // Open international WhatsApp messaging API link to chat directly with provided number
-            window.open(`https://api.whatsapp.com/send?phone=${targetPhone}&text=${message}`, '_blank');
-            
+            const waWindow = window.open(`https://api.whatsapp.com/send?phone=${targetPhone}&text=${message}`, '_blank');
+
+            // window.open returns null when blocked; do not report a false success.
+            if (!waWindow) {
+                terminalPrint(`✖ WHATSAPP CHANNEL BLOCKED: The browser prevented the popup. Please allow popups and retry.`, 'error');
+                return;
+            }
+
             terminalPrint(`❇ WHATSAPP CHANNEL OPENED: Message redirected with structured payload to +92 370 0980296.`, 'success');
             closeModal();
+            } catch (error) {
+                reportError(error, 'Failed to open WhatsApp');
+            }
         }
     </script>
 </body>
