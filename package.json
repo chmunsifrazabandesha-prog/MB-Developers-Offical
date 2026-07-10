@@ -1,0 +1,19 @@
+{
+  "name": "mb-developers-official",
+  "version": "1.0.0",
+  "description": "MB Developers official website",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "assets/js/**/*.js"
+    ]
+  }
+}
