@@ -1,0 +1,21 @@
+{
+  "name": "whatsapp-group-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Export member phone numbers from your own WhatsApp groups to CSV, using WhatsApp Web (whatsapp-web.js).",
+  "type": "commonjs",
+  "bin": {
+    "wa-export": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "export": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "qrcode-terminal": "0.12.0",
+    "whatsapp-web.js": "1.26.0"
+  }
+}

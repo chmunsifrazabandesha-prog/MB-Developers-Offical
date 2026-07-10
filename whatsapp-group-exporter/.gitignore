@@ -1,0 +1,4 @@
+node_modules/
+exports/
+.wwebjs_auth/
+.wwebjs_cache/
