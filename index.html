@@ -123,7 +123,7 @@
 
             <!-- CTA Buttons -->
             <div class="hidden md:flex items-center gap-4">
-                <a href="https://wa.me/923700980296" target="_blank" class="flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+                <a href="https://wa.me/923700980296" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
                     <i class="fab fa-whatsapp text-lg"></i>
                     <span>+92 370 0980296</span>
                 </a>
@@ -148,7 +148,7 @@
                 <a href="#booking" class="text-slate-300 hover:text-white font-medium py-2 border-b border-slate-800/50 mobile-link">Booking</a>
                 <a href="#contact" class="text-slate-300 hover:text-white font-medium py-2 border-b border-slate-800/50 mobile-link">Contact</a>
                 <div class="pt-4 flex flex-col gap-4">
-                    <a href="https://wa.me/923700980296" target="_blank" class="flex items-center justify-center gap-2 text-sm font-semibold text-emerald-400 py-3 bg-emerald-950/30 rounded-xl border border-emerald-800/30">
+                    <a href="https://wa.me/923700980296" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-sm font-semibold text-emerald-400 py-3 bg-emerald-950/30 rounded-xl border border-emerald-800/30">
                         <i class="fab fa-whatsapp text-lg"></i>
                         <span>WhatsApp Quick Chat</span>
                     </a>
@@ -920,7 +920,7 @@
                     </div>
                     <div>
                         <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">WhatsApp Escalation</span>
-                        <a href="https://wa.me/923700980296" target="_blank" class="text-sm font-semibold text-white hover:text-emerald-400 transition-colors block">+92 370 0980296</a>
+                        <a href="https://wa.me/923700980296" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-white hover:text-emerald-400 transition-colors block">+92 370 0980296</a>
                         <span class="text-[11px] text-slate-500 block mt-2">Dynamic real-time consultation directly configured with the core agency.</span>
                     </div>
                 </div>
@@ -1020,7 +1020,7 @@
             <p class="text-[11px] text-slate-400 leading-normal mb-3">
                 "Hello, I am Ch Munsif Raza Bandesha. I am personally monitoring this channel. Let me know what system architectures you wish to scale!"
             </p>
-            <a href="https://wa.me/923700980296?text=Hello%20Ch%20Munsif%20Raza%20Bandesha,%20I've%20viewed%20your%20MB%20Developers%20website%20and%20want%20to%20discuss%20a%20project." target="_blank" class="block text-center py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all">
+            <a href="https://wa.me/923700980296?text=Hello%20Ch%20Munsif%20Raza%20Bandesha,%20I've%20viewed%20your%20MB%20Developers%20website%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="block text-center py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all">
                 Commence Live Chat
             </a>
         </div>
@@ -1076,6 +1076,17 @@
             popup.classList.toggle('hidden');
         }
 
+        // Escapes HTML-significant characters to prevent DOM-based XSS
+        // when user-supplied values are rendered via innerHTML.
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         // Terminal Log helper
         function terminalPrint(message, statusType = 'info') {
             const container = document.getElementById('terminal-content');
@@ -1120,18 +1131,18 @@
 
             // Log submission in terminal
             terminalPrint(`⏳ INCOMING DEPLOYMENT PACKET SUBMITTED...`, 'warning');
-            terminalPrint(`👤 SENDER: ${name} (${email})`);
-            terminalPrint(`💼 INTENDED CORE: ${service} with target budget of ${budget}`);
+            terminalPrint(`👤 SENDER: ${escapeHtml(name)} (${escapeHtml(email)})`);
+            terminalPrint(`💼 INTENDED CORE: ${escapeHtml(service)} with target budget of ${escapeHtml(budget)}`);
             terminalPrint(`📬 DESTINATION DIRECTIVE: Routing notification directly to mbdevelopers.info@gmail.com`);
 
             // Generate content for modal view
             const modalContent = document.getElementById('modal-summary-content');
             modalContent.innerHTML = `
-                <div><span class="text-indigo-400 font-bold">CLIENT:</span> ${name}</div>
-                <div><span class="text-indigo-400 font-bold">CONTACT:</span> ${phone}</div>
-                <div><span class="text-indigo-400 font-bold">SERVICE:</span> ${service}</div>
-                <div><span class="text-indigo-400 font-bold">BUDGET:</span> ${budget}</div>
-                <div><span class="text-indigo-400 font-bold">DATE DESIRED:</span> ${date}</div>
+                <div><span class="text-indigo-400 font-bold">CLIENT:</span> ${escapeHtml(name)}</div>
+                <div><span class="text-indigo-400 font-bold">CONTACT:</span> ${escapeHtml(phone)}</div>
+                <div><span class="text-indigo-400 font-bold">SERVICE:</span> ${escapeHtml(service)}</div>
+                <div><span class="text-indigo-400 font-bold">BUDGET:</span> ${escapeHtml(budget)}</div>
+                <div><span class="text-indigo-400 font-bold">DATE DESIRED:</span> ${escapeHtml(date)}</div>
             `;
 
             // Display success terminal line
